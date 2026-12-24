@@ -4,10 +4,6 @@
 
 *Siqi Wang · December 24–25, 2026 · Gilbert Strang, Introduction to Linear Algebra, §§1.1–1.2*
 
-I started with a small question. Is a linear combination just scalar multiplication followed by vector addition?
-
-A few pages later, I ran into an inequality I remembered from high school. What were the arithmetic and geometric means doing in a chapter on vectors?
-
 ## 1. Keywords
 
 | Concept | Key idea |
