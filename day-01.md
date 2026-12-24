@@ -147,7 +147,7 @@ What happens when we allow the coefficients to vary over all real numbers?
 We obtain the **span**.
 
 ```math
-\operatorname{span}(\mathbf{v}_1,\ldots,\mathbf{v}_n) = \left\lbrace  \sum_{i=1}^{n}c_i\mathbf{v}_i \mid c_i\in\mathbb{R} \right\rbrace.
+\mathrm{span}(\mathbf{v}_1,\ldots,\mathbf{v}_n) = \left\lbrace  \sum_{i=1}^{n}c_i\mathbf{v}_i \mid c_i\in\mathbb{R} \right\rbrace.
 ```
 
 Consider three vectors in $`\mathbb R^3`$.
@@ -184,7 +184,7 @@ The third vector introduces no additional independent direction.
 Consequently,
 
 ```math
-\operatorname{span}(\mathbf{u},\mathbf{v},\mathbf{w}) = \operatorname{span}(\mathbf{u},\mathbf{v}).
+\mathrm{span}(\mathbf{u},\mathbf{v},\mathbf{w}) = \mathrm{span}(\mathbf{u},\mathbf{v}).
 ```
 
 This motivates the concepts of linear independence, basis, dimension, and rank.
