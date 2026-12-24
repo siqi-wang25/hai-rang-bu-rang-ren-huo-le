@@ -1,211 +1,476 @@
-[← 回到《还让不让人活了😭》](./README.md)
+[← Back to the notebook](./README.md)
 
-# Day 1 · 从线性组合到均值不等式
+# Day 1 — From Linear Combinations to the AM–GM Inequality
 
-2026.12.24–25 · Gilbert Strang, *Introduction to Linear Algebra*, §§1.1–1.2
+*Siqi Wang · December 24–25, 2026 · Gilbert Strang, Introduction to Linear Algebra, §§1.1–1.2*
 
-今晚从一个很小的问题开始。数乘加上向量加法，就是线性组合吗？
+I started with a small question. Is a linear combination just scalar multiplication followed by vector addition?
 
-读到后面，书里突然出现了高中熟悉的均值不等式。我最想弄明白的反倒成了另一件事。**几何平均数和算术平均数，怎么又和向量扯上关系了？**
+A few pages later, I ran into an inequality I remembered from high school. What were the arithmetic and geometric means doing in a chapter on vectors?
 
-## 关键词 · Keywords
+## 1. Keywords
 
-| 概念 | 我想记住的直觉 |
+| Concept | Key idea |
 | --- | --- |
-| 分量 Component | 向量在选定的基下用哪些数表示？ |
-| 数乘 Scalar Multiplication、向量加法 Vector Addition | 每一步走多远？几步合起来走了多远、朝哪个方向？ |
-| 线性组合 Linear Combination、张成空间 Span | 选定系数能到哪儿？放开系数又能到哪些地方？ |
-| 线性无关 Linear Independence、维数 Dimension | 最多能挑出几个彼此不可替代的向量？ |
-| 范数 Norm、单位向量 Unit Vector | 向量有多长？怎么保留方向，把长度变成 1？ |
-| 点积 Dot Product、正交 Orthogonality、余弦相似度 Cosine Similarity | 两个方向有多接近？怎样判断它们垂直？ |
+| Scalar | A numerical value |
+| Vector | An element of a vector space |
+| Component | An individual entry of a coordinate vector |
+| Vector Addition | Combining vectors component-wise |
+| Scalar Multiplication | Scaling a vector by a scalar |
+| Linear Combination | A weighted sum of vectors |
+| Span | The set of all possible linear combinations |
+| Linear Independence | No vector can be expressed as a linear combination of the others |
+| Dimension | The number of vectors in a basis |
+| Norm | A measure of vector length |
+| Unit Vector | A vector of length one |
+| Dot Product | An operation connecting algebra and geometry |
+| Orthogonality | A zero dot product |
+| Cosine Similarity | The normalized dot product |
+| Cauchy–Schwarz Inequality | A bound on the magnitude of a dot product |
+| Triangle Inequality | A bound on the length of a vector sum |
+| Arithmetic Mean | An average based on addition |
+| Geometric Mean | An average based on multiplication |
 
-## 1. 点和向量为什么可以写成同一对数？
+## 2. Vectors, Points, and Coordinates
 
-在书里，向量既可以竖着写成列向量，也可以简写成有序数对。
-
-$$
-\mathbf v=\begin{bmatrix}3\\2\end{bmatrix}=(3,2).
-$$
-
-点 $P=(3,2)$ 说的是「我在哪儿」，向量 $\mathbf v$ 说的是「向右走 3，再向上走 2」。
-
-从原点 $O$ 出发，走完刚好到 $P$。从 $A=(1,1)$ 出发，同样的走法却到了 $B=(4,3)$。
-
-$$
-\overrightarrow{AB}=(4-1,3-1)=(3,2)=\overrightarrow{OP}.
-$$
-
-选定原点以后，每个点都对应唯一的位置向量。教材里横着写的 $(3,2)$ 也可以只是列向量的简写，不能单凭小括号判断它是行向量。
-
-## 2. 从一个线性组合到所有线性组合
-
-取 $\mathbf v=(1,2)$，$\mathbf w=(3,1)$。先分别数乘，再逐分量相加。
+A vector in $\mathbb R^n$ can be represented as
 
 $$
-2\mathbf v+3\mathbf w=(2,4)+(9,3)=(11,7).
+\mathbf v= \begin{bmatrix} v_1\\ v_2\\ \vdots\\ v_n \end{bmatrix}.
 $$
 
-这就是一次线性组合。向量加法 $\mathbf v+\mathbf w$ 是两个系数都取 1 的特例。把向量排成两列，还能认出熟悉的矩阵乘法。
+The notation $(v_1,v_2,\ldots,v_n)$ is also commonly used.
+
+This raises a seemingly trivial question. If a vector and a point share the same coordinates, what distinguishes them?
+
+A point describes a position. A geometric vector describes a displacement.
+
+For example, given
 
 $$
-\begin{bmatrix}1&3\\2&1\end{bmatrix}
-\begin{bmatrix}2\\3\end{bmatrix}
-=2\begin{bmatrix}1\\2\end{bmatrix}
-+3\begin{bmatrix}3\\1\end{bmatrix}
-=\begin{bmatrix}11\\7\end{bmatrix}.
+A=(1,1),\qquad B=(4,3),
 $$
 
-**右边向量的每个分量，告诉我左边对应的那一列要取多少倍。**
-
-把系数放开，允许它们各自取遍实数，包括零和负数。所有可能结果构成张成空间。
+we obtain
 
 $$
-\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_n)
-=\left\{\sum_{i=1}^n c_i\mathbf v_i \;\middle|\; c_i\in\mathbb R\right\}.
+\overrightarrow{AB} = \begin{bmatrix}4-1\\3-1\end{bmatrix} = \begin{bmatrix}3\\2\end{bmatrix}.
 $$
 
-在三维空间中，令 $\mathbf u=(1,0,0)$，$\mathbf v=(0,1,0)$。只用 $\mathbf u$ 能走遍一条直线，加上 $\mathbf v$ 就能走遍整个 $xy$ 平面。第三个向量呢？
+The same displacement can originate from infinitely many different points.
 
-- 如果 $\mathbf w=(0,0,1)$，三个坐标都能自由取值，张成整个三维空间。
-- 如果 $\mathbf w=(1,1,0)$，它已经等于 $\mathbf u+\mathbf v$。无论怎么调系数，第三个坐标始终为零。
-
-$$
-c\mathbf u+d\mathbf v+e\mathbf w=(c+e)\mathbf u+(d+e)\mathbf v.
-$$
-
-第二种情况有三个系数，却只有两个独立方向。张成空间的维数，等于从这些向量里最多能挑出的线性无关向量个数。
-
-## 3. 对应分量相乘再相加，怎么就算出了角度？
-
-先把长度和方向分开。欧氏范数与单位向量分别为
+Once an origin $O$ is chosen, every point $P$ corresponds uniquely to a position vector.
 
 $$
-\|\mathbf v\|_2=\sqrt{\sum_i v_i^2},
-\qquad
-\hat{\mathbf v}=\frac{\mathbf v}{\|\mathbf v\|_2}
-\quad(\mathbf v\ne\mathbf 0).
+P\longleftrightarrow\overrightarrow{OP}.
 $$
 
-例如 $(3,4)$ 的长度是 5，归一化后得到 $(3/5,4/5)$。下文省略范数的下标 2。
+This explains why points and vectors can share the same numerical representation.
 
-取两个二维单位向量，方向角分别为 $\alpha,\beta$。按点积定义计算，恰好得到高中学过的两角差公式。
+## 3. Linear Combinations
 
-$$
-\begin{aligned}
-\mathbf u\cdot\mathbf v
-&=\cos\alpha\cos\beta+\sin\alpha\sin\beta\\
-&=\cos(\beta-\alpha)=\cos\theta.
-\end{aligned}
-$$
+Two fundamental operations are sufficient to construct any finite linear combination.
 
-同时转动两个向量，两个方向角增加相同的量，差值不变。点积也就不变。
-
-把各自的长度乘回去，就得到点积的几何解释。这个等式对任意维欧氏空间中的两个非零向量都成立。
+**Vector addition**
 
 $$
-\boxed{\sum_i v_iw_i=\mathbf v\cdot\mathbf w
-=\|\mathbf v\|\|\mathbf w\|\cos\theta}
+\mathbf v+\mathbf w = \begin{bmatrix} v_1+w_1\\ v_2+w_2 \end{bmatrix}.
 $$
 
-两个非零向量点积为零时，它们正交。做 embedding 检索时，先把向量归一化再算点积，得到的正是余弦相似度。
-
-## 4. 不用角度，能证明柯西不等式吗？
-
-能。只需要用到长度的平方非负。对任意单位向量 $\mathbf u,\mathbf v$，
+**Scalar multiplication**
 
 $$
-\begin{aligned}
-0&\leq\|\mathbf u-\mathbf v\|^2=2-2\mathbf u\cdot\mathbf v,\\
-0&\leq\|\mathbf u+\mathbf v\|^2=2+2\mathbf u\cdot\mathbf v.
-\end{aligned}
+c\mathbf v= \begin{bmatrix} cv_1\\cv_2 \end{bmatrix}.
 $$
 
-第一行给出上界 1，第二行给出下界 $-1$。把任意两个非零向量归一化后代入，再乘回长度，就得到 **Cauchy–Schwarz Inequality**。有零向量时，两边都为零。
+Combining these operations gives a linear combination.
 
 $$
-\boxed{|\mathbf v\cdot\mathbf w|\leq\|\mathbf v\|\|\mathbf w\|}
+\boxed{ \mathbf x=\sum_{i=1}^{n}c_i\mathbf v_i }
 $$
 
-左边的单竖线取点积这个实数的绝对值，右边的双竖线取向量的长度。同向和反向都能取等号。
+The coefficients can be arbitrary real numbers.
 
-顺便还能证明**三角不等式（Triangle Inequality）**。
-
-$$
-\begin{aligned}
-\|\mathbf v+\mathbf w\|^2
-&=\|\mathbf v\|^2+2\mathbf v\cdot\mathbf w+\|\mathbf w\|^2\\
-&\leq\|\mathbf v\|^2+2\|\mathbf v\|\|\mathbf w\|+\|\mathbf w\|^2\\
-&=(\|\mathbf v\|+\|\mathbf w\|)^2.
-\end{aligned}
-$$
-
-两边开方即得 $\|\mathbf v+\mathbf w\|\leq\|\mathbf v\|+\|\mathbf w\|$。这里两个非零向量只有同向才能取等号，因为反向时中间的点积是负数。
-
-## 5. 交换两个分量，均值不等式就出现了
-
-书里的例子取 $\mathbf v=(2,1)$ 和 $\mathbf w=(1,2)$。为什么特意交换分量？这样一来，**点积里出现两个相同的乘积，长度的平方里出现两个数的和**。
-
-要让这两个量分别对应几何平均数和算术平均数，只需先对非负数 $x,y$ 开平方。
+For example,
 
 $$
-\mathbf v=(\sqrt x,\sqrt y),\qquad
-\mathbf w=(\sqrt y,\sqrt x).
+\mathbf v=(1,2),\qquad \mathbf w=(3,1).
 $$
 
-$$
-\begin{aligned}
-\mathbf v\cdot\mathbf w&=2\sqrt{xy}=2\,GM,\\
-\|\mathbf v\|\|\mathbf w\|&=x+y=2\,AM.
-\end{aligned}
-$$
-
-代入柯西不等式，再除以 2，就是二元均值不等式。
+Then
 
 $$
-\boxed{\underbrace{\sqrt{xy}}_{\text{Geometric Mean}}
-\leq\underbrace{\frac{x+y}{2}}_{\text{Arithmetic Mean}}}
+\begin{aligned} 2\mathbf v+3\mathbf w &=2(1,2)+3(3,1)\\ &=(2,4)+(9,3)\\ &=(11,7). \end{aligned}
 $$
 
-回到书里的 $(2,1)$ 和 $(1,2)$，对应的是 $x=4,y=1$。点积是 4，长度之积是 5。于是几何平均数是 2，算术平均数是 2.5，余弦相似度是 0.8。
+Vector addition itself is a special case of a linear combination in which every coefficient equals one.
 
-**等等，$2/2.5$ 不也正好是 $0.8$ 吗？**
+### A connection to matrix multiplication
 
-## 6. 两个平均数的比值是余弦，差值呢？
-
-对于上面这对特意构造的向量，只要 $x+y>0$，就有
+Suppose a matrix is constructed by arranging vectors as columns.
 
 $$
-\boxed{\frac{GM}{AM}=\frac{2\sqrt{xy}}{x+y}=\cos\theta}.
+A= \begin{bmatrix} \mathbf a_1&\mathbf a_2&\cdots&\mathbf a_n \end{bmatrix}.
 $$
 
-固定算术平均数为 5，看看两个数逐渐分开时发生了什么。
-
-| x | y | AM | GM | 余弦相似度 | 夹角 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 | 5 | 5 | 5.000 | 1.000 | 0° |
-| 6 | 4 | 5 | 4.899 | 0.980 | 11.54° |
-| 7 | 3 | 5 | 4.583 | 0.917 | 23.58° |
-| 8 | 2 | 5 | 4.000 | 0.800 | 36.87° |
-| 9 | 1 | 5 | 3.000 | 0.600 | 53.13° |
-| 10 | 0 | 5 | 0.000 | 0.000 | 90° |
-
-再算差值。
+Then
 
 $$
-\begin{aligned}
-AM-GM
-&=\frac{x+y}{2}-\sqrt{xy}\\
-&=\frac12(\sqrt x-\sqrt y)^2\\
-&=\frac14\|\mathbf v-\mathbf w\|^2.
-\end{aligned}
+\boxed{ A\mathbf x=\sum_{i=1}^{n}x_i\mathbf a_i }
 $$
 
-最后一步里的四分之一从哪儿来？两个向量相减，得到的两个分量恰好互为相反数。平方再求和，同一个平方被算了两遍。
+For example,
 
-这也给出了均值不等式的另一个证明。距离的平方永远非负，只有两个端点重合时才为零，也就是 $x=y$。这个证明连 $x=y=0$ 都包括了，尽管这时夹角没有定义。
+$$
+\begin{bmatrix} 1&3\\ 2&1 \end{bmatrix} \begin{bmatrix} 2\\3 \end{bmatrix} = 2\begin{bmatrix}1\\2\end{bmatrix} + 3\begin{bmatrix}3\\1\end{bmatrix}.
+$$
 
----
+**Matrix-vector multiplication constructs a linear combination of the columns of a matrix.**
 
-今晚本来只想复习向量加法。读到最后，发现高中做题时背过的「和一定，两个数相等时乘积最大」，居然可以画成两支长度固定、关于直线 $y=x$ 对称的箭头。它们越靠拢，点积越大。重合的那一刻，乘积也就最大了。
+This is already a useful way to interpret the operation $W\mathbf x$ in a neural network.
 
-[返回目录](./README.md)
+## 4. From One Linear Combination to All Linear Combinations
+
+What happens when we allow the coefficients to vary over all real numbers?
+
+We obtain the **span**.
+
+$$
+\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_n) = \left\{ \sum_{i=1}^{n}c_i\mathbf v_i \mid c_i\in\mathbb R \right\}.
+$$
+
+Consider three vectors in $\mathbb R^3$.
+
+$$
+\mathbf u=(1,0,0), \quad \mathbf v=(0,1,0), \quad \mathbf w=(0,0,1).
+$$
+
+| Linear combinations | Resulting set | Dimension |
+| --- | --- | --- |
+| $c\mathbf u$ | A line | 1   |
+| $c\mathbf u+d\mathbf v$ | A plane | 2   |
+| $c\mathbf u+d\mathbf v+e\mathbf w$ | $\mathbb R^3$ | 3   |
+
+However, adding another vector does not necessarily increase the dimension.
+
+Suppose instead that
+
+$$
+\mathbf w=(1,1,0)=\mathbf u+\mathbf v.
+$$
+
+Then
+
+$$
+\begin{aligned} c\mathbf u+d\mathbf v+e\mathbf w &=c\mathbf u+d\mathbf v+e(\mathbf u+\mathbf v)\\ &=(c+e)\mathbf u+(d+e)\mathbf v. \end{aligned}
+$$
+
+The third vector introduces no additional independent direction.
+
+Consequently,
+
+$$
+\operatorname{span}(\mathbf u,\mathbf v,\mathbf w) = \operatorname{span}(\mathbf u,\mathbf v).
+$$
+
+This motivates the concepts of linear independence, basis, dimension, and rank.
+
+## 5. Vector Length and Normalization
+
+The Euclidean norm of a vector is
+
+$$
+\boxed{ \|\mathbf v\|_2= \sqrt{\sum_{i=1}^{n}v_i^2} }
+$$
+
+For example,
+
+$$
+\mathbf v=(3,4)
+$$
+
+has length
+
+$$
+\|\mathbf v\|=\sqrt{3^2+4^2}=5.
+$$
+
+A nonzero vector can be normalized by dividing it by its length.
+
+$$
+\hat{\mathbf v} =\frac{\mathbf v}{\|\mathbf v\|}.
+$$
+
+Therefore,
+
+$$
+\hat{\mathbf v} =\left(\frac35,\frac45\right).
+$$
+
+It is easy to verify that
+
+$$
+\|\hat{\mathbf v}\|=1.
+$$
+
+Every nonzero vector can thus be decomposed into its magnitude and unit direction.
+
+$$
+\boxed{ \mathbf v=\|\mathbf v\|\hat{\mathbf v} }
+$$
+
+## 6. Why Does the Dot Product Capture an Angle?
+
+The algebraic definition of the dot product is surprisingly simple.
+
+$$
+\mathbf v\cdot\mathbf w =\sum_{i=1}^{n}v_iw_i.
+$$
+
+Its geometric interpretation is considerably more interesting.
+
+$$
+\boxed{ \mathbf v\cdot\mathbf w =\|\mathbf v\|\|\mathbf w\|\cos\theta }
+$$
+
+Why should multiplying corresponding components and adding them together reveal anything about an angle?
+
+### A short proof in two dimensions
+
+Let $\theta$ be the angle between two unit vectors with direction angles $\alpha$ and $\beta$.
+
+$$
+\mathbf u=(\cos\alpha,\sin\alpha),\qquad \mathbf v=(\cos\beta,\sin\beta).
+$$
+
+Their dot product is
+
+$$
+\begin{aligned} \mathbf u\cdot\mathbf v &=\cos\alpha\cos\beta+\sin\alpha\sin\beta\\ &=\cos(\beta-\alpha)\\ &=\cos\theta. \end{aligned}
+$$
+
+The second equality follows from the cosine difference identity.
+
+For arbitrary nonzero vectors, we can separate their magnitudes from their directions.
+
+$$
+\begin{aligned} \mathbf v\cdot\mathbf w &=(\|\mathbf v\|\hat{\mathbf v}) \cdot(\|\mathbf w\|\hat{\mathbf w})\\ &=\|\mathbf v\|\|\mathbf w\| (\hat{\mathbf v}\cdot\hat{\mathbf w})\\ &=\|\mathbf v\|\|\mathbf w\|\cos\theta. \end{aligned}
+$$
+
+An immediate consequence is rotational invariance. Rotating both vectors by the same angle preserves their dot product.
+
+## 7. Cosine Similarity
+
+Rearranging the previous equation gives
+
+$$
+\boxed{ \cos\theta= \frac{\mathbf v^\top\mathbf w} {\|\mathbf v\|\|\mathbf w\|} }
+$$
+
+| Angle | Cosine similarity | Interpretation |
+| --- | --- | --- |
+| $0^\circ$ | 1   | Same direction |
+| $60^\circ$ | 0.5 | Acute angle |
+| $90^\circ$ | 0   | Orthogonal |
+| $120^\circ$ | −0.5 | Obtuse angle |
+| $180^\circ$ | −1  | Opposite directions |
+
+For example, let
+
+$$
+\mathbf v=(2,1),\qquad\mathbf w=(1,2).
+$$
+
+Then
+
+$$
+\mathbf v\cdot\mathbf w=4
+$$
+
+and
+
+$$
+\|\mathbf v\|=\|\mathbf w\|=\sqrt5.
+$$
+
+Therefore,
+
+$$
+\cos\theta=\frac45=0.8.
+$$
+
+This explains a familiar operation in embedding retrieval.
+
+```python
+import torch.nn.functional as F
+
+# Each row of v and w is a nonzero embedding.
+v = F.normalize(v, dim=-1)
+w = F.normalize(w, dim=-1)
+similarity = v @ w.T
+```
+
+Once embeddings have unit length, their dot products directly measure cosine similarity.
+
+## 8. Three Inequalities Connected by the Dot Product
+
+This was my favorite discovery of the day.
+
+### 8.1. Cauchy–Schwarz Inequality
+
+$$
+\boxed{ |\mathbf v\cdot\mathbf w| \leq\|\mathbf v\|\|\mathbf w\| }
+$$
+
+Equivalently,
+
+$$
+\left|\sum_{i=1}^{n}v_iw_i\right| \leq \sqrt{\sum_{i=1}^{n}v_i^2} \sqrt{\sum_{i=1}^{n}w_i^2}.
+$$
+
+The single bars give the absolute value of the dot product, a scalar. The double bars give each vector’s length. For nonzero vectors, the geometric argument uses
+
+$$
+|\cos\theta|\leq1.
+$$
+
+We can also prove it algebraically without introducing angles.
+
+**Proof.** For any two unit vectors $\mathbf u,\mathbf v$,
+
+$$
+\begin{aligned} 0&\leq\|\mathbf u-\mathbf v\|^2\\ &=2-2\mathbf u\cdot\mathbf v. \end{aligned}
+$$
+
+Therefore,
+
+$$
+\mathbf u\cdot\mathbf v\leq1.
+$$
+
+Similarly,
+
+$$
+0\leq\|\mathbf u+\mathbf v\|^2 =2+2\mathbf u\cdot\mathbf v.
+$$
+
+Hence,
+
+$$
+-1\leq\mathbf u\cdot\mathbf v\leq1.
+$$
+
+Normalizing arbitrary nonzero vectors gives the general result. The zero-vector case is immediate.
+
+Equality holds exactly when the two vectors are linearly dependent.
+
+### 8.2. Triangle Inequality
+
+$$
+\boxed{ \|\mathbf v+\mathbf w\| \leq\|\mathbf v\|+\|\mathbf w\| }
+$$
+
+**Proof.** Applying Cauchy–Schwarz,
+
+$$
+\begin{aligned} \|\mathbf v+\mathbf w\|^2 &=(\mathbf v+\mathbf w)\cdot(\mathbf v+\mathbf w)\\ &=\|\mathbf v\|^2+2\mathbf v\cdot\mathbf w+\|\mathbf w\|^2\\ &\leq\|\mathbf v\|^2+2\|\mathbf v\|\|\mathbf w\|+\|\mathbf w\|^2\\ &=(\|\mathbf v\|+\|\mathbf w\|)^2. \end{aligned}
+$$
+
+Taking square roots completes the proof.
+
+Equality holds when the nonzero vectors point in the same direction, or when either vector is zero.
+
+### 8.3. Arithmetic Mean–Geometric Mean Inequality
+
+For two nonnegative real numbers $x,y$,
+
+$$
+\boxed{ \sqrt{xy}\leq\frac{x+y}{2} }
+$$
+
+I remember learning this inequality in high school. I had never thought about its relationship with vectors.
+
+**Proof.** Construct two vectors by swapping their components.
+
+$$
+\mathbf v= \begin{bmatrix} \sqrt x\\\sqrt y \end{bmatrix}, \qquad \mathbf w= \begin{bmatrix} \sqrt y\\\sqrt x \end{bmatrix}.
+$$
+
+Their dot product is
+
+$$
+\mathbf v\cdot\mathbf w=2\sqrt{xy}.
+$$
+
+The product of their lengths is
+
+$$
+\|\mathbf v\|\|\mathbf w\|=x+y.
+$$
+
+Applying Cauchy–Schwarz gives
+
+$$
+2\sqrt{xy}\leq x+y.
+$$
+
+Dividing both sides by two completes the proof.
+
+Equality holds exactly when $x=y$.
+
+## 9. A Geometric Interpretation of the Gap Between Two Means
+
+For the vectors $(2,1)$ and $(1,2)$ from Section 7, we have $x=4$ and $y=1$. The two means are $2.5$ and $2$. Their ratio $2/2.5=0.8$ is exactly the cosine similarity we calculated earlier. Is that a coincidence?
+
+Let
+
+$$
+\mathrm{AM}=\frac{x+y}{2}, \qquad \mathrm{GM}=\sqrt{xy}.
+$$
+
+Using the same two vectors, for $x+y>0$, we obtain
+
+$$
+\cos\theta =\frac{2\sqrt{xy}}{x+y}.
+$$
+
+Therefore,
+
+$$
+\boxed{\frac{\mathrm{GM}}{\mathrm{AM}}=\cos\theta}
+$$
+
+The ratio between the geometric mean and the arithmetic mean is exactly the cosine similarity of these two vectors.
+
+Suppose we fix the arithmetic mean at 5.
+
+| $x$ | $y$ | AM  | GM  | Cosine similarity | Angle |
+| --- | --- | --- | --- | --- | --- |
+| 5   | 5   | 5   | 5.000 | 1.000 | 0°  |
+| 6   | 4   | 5   | 4.899 | 0.980 | 11.54° |
+| 7   | 3   | 5   | 4.583 | 0.917 | 23.58° |
+| 8   | 2   | 5   | 4.000 | 0.800 | 36.87° |
+| 9   | 1   | 5   | 3.000 | 0.600 | 53.13° |
+| 10  | 0   | 5   | 0.000 | 0.000 | 90° |
+
+As the two numbers become increasingly unequal, the angle between their associated vectors increases.
+
+What about the difference between the two means?
+
+$$
+\begin{aligned} \mathrm{AM}-\mathrm{GM} &=\frac{x+y}{2}-\sqrt{xy}\\ &=\frac{(\sqrt x-\sqrt y)^2}{2}\\ &=\frac14\|\mathbf v-\mathbf w\|^2. \end{aligned}
+$$
+
+Thus,
+
+$$
+\boxed{ \mathrm{AM}-\mathrm{GM}=\frac14\|\mathbf v-\mathbf w\|^2 }
+$$
+
+The gap between the two means is exactly one quarter of the squared Euclidean distance between the two constructed vectors.
+
+Since squared distances are always nonnegative, the AM–GM inequality follows immediately.
+
+Here is the picture I want to remember. Fix $x+y$ and draw the two arrows from the origin. They have the same fixed length and are mirror images across the line $y=x$. As the numbers approach equality, the arrowheads move closer together. When they meet, the gap between the means vanishes.
+
+[← Back to the notebook](./README.md)
