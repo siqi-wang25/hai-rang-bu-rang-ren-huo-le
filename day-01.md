@@ -29,13 +29,16 @@
 
 ## 2. Vectors, Points, and Coordinates
 
-A vector in $\mathbb R^n$ can be represented as
+A vector in $`\mathbb R^n`$ can be represented as
 
-$$
-\mathbf v= \begin{bmatrix} v_1\\ v_2\\ \vdots\\ v_n \end{bmatrix}.
-$$
+```math
+\mathbf{v}= \begin{bmatrix} v_1\\
+ v_2\\
+ \vdots\\
+ v_n \end{bmatrix}.
+```
 
-The notation $(v_1,v_2,\ldots,v_n)$ is also commonly used.
+The notation $`(v_1,v_2,\ldots,v_n)`$ is also commonly used.
 
 This raises a seemingly trivial question. If a vector and a point share the same coordinates, what distinguishes them?
 
@@ -43,23 +46,25 @@ A point describes a position. A geometric vector describes a displacement.
 
 For example, given
 
-$$
+```math
 A=(1,1),\qquad B=(4,3),
-$$
+```
 
 we obtain
 
-$$
-\overrightarrow{AB} = \begin{bmatrix}4-1\\3-1\end{bmatrix} = \begin{bmatrix}3\\2\end{bmatrix}.
-$$
+```math
+\overrightarrow{AB} = \begin{bmatrix}4-1\\
+3-1\end{bmatrix} = \begin{bmatrix}3\\
+2\end{bmatrix}.
+```
 
 The same displacement can originate from infinitely many different points.
 
-Once an origin $O$ is chosen, every point $P$ corresponds uniquely to a position vector.
+Once an origin $`O`$ is chosen, every point $`P`$ corresponds uniquely to a position vector.
 
-$$
+```math
 P\longleftrightarrow\overrightarrow{OP}.
-$$
+```
 
 This explains why points and vectors can share the same numerical representation.
 
@@ -69,35 +74,41 @@ Two fundamental operations are sufficient to construct any finite linear combina
 
 **Vector addition**
 
-$$
-\mathbf v+\mathbf w = \begin{bmatrix} v_1+w_1\\ v_2+w_2 \end{bmatrix}.
-$$
+```math
+\mathbf{v}+\mathbf{w} = \begin{bmatrix} v_1+w_1\\
+ v_2+w_2 \end{bmatrix}.
+```
 
 **Scalar multiplication**
 
-$$
-c\mathbf v= \begin{bmatrix} cv_1\\cv_2 \end{bmatrix}.
-$$
+```math
+c\mathbf{v}= \begin{bmatrix} cv_1\\
+cv_2 \end{bmatrix}.
+```
 
 Combining these operations gives a linear combination.
 
-$$
-\boxed{ \mathbf x=\sum_{i=1}^{n}c_i\mathbf v_i }
-$$
+```math
+\boxed{ \mathbf{x}=\sum_{i=1}^{n}c_i\mathbf{v}_i }
+```
 
 The coefficients can be arbitrary real numbers.
 
 For example,
 
-$$
-\mathbf v=(1,2),\qquad \mathbf w=(3,1).
-$$
+```math
+\mathbf{v}=(1,2),\qquad \mathbf{w}=(3,1).
+```
 
 Then
 
-$$
-\begin{aligned} 2\mathbf v+3\mathbf w &=2(1,2)+3(3,1)\\ &=(2,4)+(9,3)\\ &=(11,7). \end{aligned}
-$$
+```math
+\begin{aligned}
+2\mathbf{v}+3\mathbf{w} &=2(1,2)+3(3,1)\\
+ &=(2,4)+(9,3)\\
+ &=(11,7).
+\end{aligned}
+```
 
 Vector addition itself is a special case of a linear combination in which every coefficient equals one.
 
@@ -105,25 +116,29 @@ Vector addition itself is a special case of a linear combination in which every 
 
 Suppose a matrix is constructed by arranging vectors as columns.
 
-$$
-A= \begin{bmatrix} \mathbf a_1&\mathbf a_2&\cdots&\mathbf a_n \end{bmatrix}.
-$$
+```math
+A= \begin{bmatrix} \mathbf{a}_1&\mathbf{a}_2&\cdots&\mathbf{a}_n \end{bmatrix}.
+```
 
 Then
 
-$$
-\boxed{ A\mathbf x=\sum_{i=1}^{n}x_i\mathbf a_i }
-$$
+```math
+\boxed{ A\mathbf{x}=\sum_{i=1}^{n}x_i\mathbf{a}_i }
+```
 
 For example,
 
-$$
-\begin{bmatrix} 1&3\\ 2&1 \end{bmatrix} \begin{bmatrix} 2\\3 \end{bmatrix} = 2\begin{bmatrix}1\\2\end{bmatrix} + 3\begin{bmatrix}3\\1\end{bmatrix}.
-$$
+```math
+\begin{bmatrix} 1&3\\
+ 2&1 \end{bmatrix} \begin{bmatrix} 2\\
+3 \end{bmatrix} = 2\begin{bmatrix}1\\
+2\end{bmatrix} + 3\begin{bmatrix}3\\
+1\end{bmatrix}.
+```
 
 **Matrix-vector multiplication constructs a linear combination of the columns of a matrix.**
 
-This is already a useful way to interpret the operation $W\mathbf x$ in a neural network.
+This is already a useful way to interpret the operation $`W\mathbf x`$ in a neural network.
 
 ## 4. From One Linear Combination to All Linear Combinations
 
@@ -131,43 +146,46 @@ What happens when we allow the coefficients to vary over all real numbers?
 
 We obtain the **span**.
 
-$$
-\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_n) = \left\{ \sum_{i=1}^{n}c_i\mathbf v_i \mid c_i\in\mathbb R \right\}.
-$$
+```math
+\operatorname{span}(\mathbf{v}_1,\ldots,\mathbf{v}_n) = \left\lbrace  \sum_{i=1}^{n}c_i\mathbf{v}_i \mid c_i\in\mathbb{R} \right\rbrace.
+```
 
-Consider three vectors in $\mathbb R^3$.
+Consider three vectors in $`\mathbb R^3`$.
 
-$$
-\mathbf u=(1,0,0), \quad \mathbf v=(0,1,0), \quad \mathbf w=(0,0,1).
-$$
+```math
+\mathbf{u}=(1,0,0), \quad \mathbf{v}=(0,1,0), \quad \mathbf{w}=(0,0,1).
+```
 
 | Linear combinations | Resulting set | Dimension |
 | --- | --- | --- |
-| $c\mathbf u$ | A line | 1   |
-| $c\mathbf u+d\mathbf v$ | A plane | 2   |
-| $c\mathbf u+d\mathbf v+e\mathbf w$ | $\mathbb R^3$ | 3   |
+| $`c\mathbf u`$ | A line | 1   |
+| $`c\mathbf u+d\mathbf v`$ | A plane | 2   |
+| $`c\mathbf u+d\mathbf v+e\mathbf w`$ | $`\mathbb R^3`$ | 3   |
 
 However, adding another vector does not necessarily increase the dimension.
 
 Suppose instead that
 
-$$
-\mathbf w=(1,1,0)=\mathbf u+\mathbf v.
-$$
+```math
+\mathbf{w}=(1,1,0)=\mathbf{u}+\mathbf{v}.
+```
 
 Then
 
-$$
-\begin{aligned} c\mathbf u+d\mathbf v+e\mathbf w &=c\mathbf u+d\mathbf v+e(\mathbf u+\mathbf v)\\ &=(c+e)\mathbf u+(d+e)\mathbf v. \end{aligned}
-$$
+```math
+\begin{aligned}
+c\mathbf{u}+d\mathbf{v}+e\mathbf{w} &=c\mathbf{u}+d\mathbf{v}+e(\mathbf{u}+\mathbf{v})\\
+ &=(c+e)\mathbf{u}+(d+e)\mathbf{v}.
+\end{aligned}
+```
 
 The third vector introduces no additional independent direction.
 
 Consequently,
 
-$$
-\operatorname{span}(\mathbf u,\mathbf v,\mathbf w) = \operatorname{span}(\mathbf u,\mathbf v).
-$$
+```math
+\operatorname{span}(\mathbf{u},\mathbf{v},\mathbf{w}) = \operatorname{span}(\mathbf{u},\mathbf{v}).
+```
 
 This motivates the concepts of linear independence, basis, dimension, and rank.
 
@@ -175,83 +193,91 @@ This motivates the concepts of linear independence, basis, dimension, and rank.
 
 The Euclidean norm of a vector is
 
-$$
-\boxed{ \|\mathbf v\|_2= \sqrt{\sum_{i=1}^{n}v_i^2} }
-$$
+```math
+\boxed{ \lVert \mathbf{v} \rVert _2= \sqrt{\sum_{i=1}^{n}v_i^2} }
+```
 
 For example,
 
-$$
-\mathbf v=(3,4)
-$$
+```math
+\mathbf{v}=(3,4)
+```
 
 has length
 
-$$
-\|\mathbf v\|=\sqrt{3^2+4^2}=5.
-$$
+```math
+\lVert \mathbf{v} \rVert =\sqrt{3^2+4^2}=5.
+```
 
 A nonzero vector can be normalized by dividing it by its length.
 
-$$
-\hat{\mathbf v} =\frac{\mathbf v}{\|\mathbf v\|}.
-$$
+```math
+\hat{\mathbf{v}} =\frac{\mathbf{v}}{\lVert \mathbf{v} \rVert }.
+```
 
 Therefore,
 
-$$
-\hat{\mathbf v} =\left(\frac35,\frac45\right).
-$$
+```math
+\hat{\mathbf{v}} =\left(\frac{3}{5},\frac{4}{5}\right).
+```
 
 It is easy to verify that
 
-$$
-\|\hat{\mathbf v}\|=1.
-$$
+```math
+\lVert \hat{\mathbf{v}} \rVert =1.
+```
 
 Every nonzero vector can thus be decomposed into its magnitude and unit direction.
 
-$$
-\boxed{ \mathbf v=\|\mathbf v\|\hat{\mathbf v} }
-$$
+```math
+\boxed{ \mathbf{v}=\lVert \mathbf{v} \rVert \hat{\mathbf{v}} }
+```
 
 ## 6. Why Does the Dot Product Capture an Angle?
 
 The algebraic definition of the dot product is surprisingly simple.
 
-$$
-\mathbf v\cdot\mathbf w =\sum_{i=1}^{n}v_iw_i.
-$$
+```math
+\mathbf{v}\cdot\mathbf{w} =\sum_{i=1}^{n}v_iw_i.
+```
 
 Its geometric interpretation is considerably more interesting.
 
-$$
-\boxed{ \mathbf v\cdot\mathbf w =\|\mathbf v\|\|\mathbf w\|\cos\theta }
-$$
+```math
+\boxed{ \mathbf{v}\cdot\mathbf{w} =\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert \cos\theta }
+```
 
 Why should multiplying corresponding components and adding them together reveal anything about an angle?
 
 ### A short proof in two dimensions
 
-Let $\theta$ be the angle between two unit vectors with direction angles $\alpha$ and $\beta$.
+Let $`\theta`$ be the angle between two unit vectors with direction angles $`\alpha`$ and $`\beta`$.
 
-$$
-\mathbf u=(\cos\alpha,\sin\alpha),\qquad \mathbf v=(\cos\beta,\sin\beta).
-$$
+```math
+\mathbf{u}=(\cos\alpha,\sin\alpha),\qquad \mathbf{v}=(\cos\beta,\sin\beta).
+```
 
 Their dot product is
 
-$$
-\begin{aligned} \mathbf u\cdot\mathbf v &=\cos\alpha\cos\beta+\sin\alpha\sin\beta\\ &=\cos(\beta-\alpha)\\ &=\cos\theta. \end{aligned}
-$$
+```math
+\begin{aligned}
+\mathbf{u}\cdot\mathbf{v} &=\cos\alpha\cos\beta+\sin\alpha\sin\beta\\
+ &=\cos(\beta-\alpha)\\
+ &=\cos\theta.
+\end{aligned}
+```
 
 The second equality follows from the cosine difference identity.
 
 For arbitrary nonzero vectors, we can separate their magnitudes from their directions.
 
-$$
-\begin{aligned} \mathbf v\cdot\mathbf w &=(\|\mathbf v\|\hat{\mathbf v}) \cdot(\|\mathbf w\|\hat{\mathbf w})\\ &=\|\mathbf v\|\|\mathbf w\| (\hat{\mathbf v}\cdot\hat{\mathbf w})\\ &=\|\mathbf v\|\|\mathbf w\|\cos\theta. \end{aligned}
-$$
+```math
+\begin{aligned}
+\mathbf{v}\cdot\mathbf{w} &=(\lVert \mathbf{v} \rVert \hat{\mathbf{v}}) \cdot(\lVert \mathbf{w} \rVert \hat{\mathbf{w}})\\
+ &=\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert  (\hat{\mathbf{v}}\cdot\hat{\mathbf{w}})\\
+ &=\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert \cos\theta.
+\end{aligned}
+```
 
 An immediate consequence is rotational invariance. Rotating both vectors by the same angle preserves their dot product.
 
@@ -259,41 +285,41 @@ An immediate consequence is rotational invariance. Rotating both vectors by the 
 
 Rearranging the previous equation gives
 
-$$
-\boxed{ \cos\theta= \frac{\mathbf v^\top\mathbf w} {\|\mathbf v\|\|\mathbf w\|} }
-$$
+```math
+\boxed{ \cos\theta= \frac{\mathbf{v}^\top\mathbf{w}} {\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert } }
+```
 
 | Angle | Cosine similarity | Interpretation |
 | --- | --- | --- |
-| $0^\circ$ | 1   | Same direction |
-| $60^\circ$ | 0.5 | Acute angle |
-| $90^\circ$ | 0   | Orthogonal |
-| $120^\circ$ | −0.5 | Obtuse angle |
-| $180^\circ$ | −1  | Opposite directions |
+| $`0^\circ`$ | 1   | Same direction |
+| $`60^\circ`$ | 0.5 | Acute angle |
+| $`90^\circ`$ | 0   | Orthogonal |
+| $`120^\circ`$ | −0.5 | Obtuse angle |
+| $`180^\circ`$ | −1  | Opposite directions |
 
 For example, let
 
-$$
-\mathbf v=(2,1),\qquad\mathbf w=(1,2).
-$$
+```math
+\mathbf{v}=(2,1),\qquad\mathbf{w}=(1,2).
+```
 
 Then
 
-$$
-\mathbf v\cdot\mathbf w=4
-$$
+```math
+\mathbf{v}\cdot\mathbf{w}=4
+```
 
 and
 
-$$
-\|\mathbf v\|=\|\mathbf w\|=\sqrt5.
-$$
+```math
+\lVert \mathbf{v} \rVert =\lVert \mathbf{w} \rVert =\sqrt5.
+```
 
 Therefore,
 
-$$
-\cos\theta=\frac45=0.8.
-$$
+```math
+\cos\theta=\frac{4}{5}=0.8.
+```
 
 This explains a familiar operation in embedding retrieval.
 
@@ -314,47 +340,50 @@ This was my favorite discovery of the day.
 
 ### 8.1. Cauchy–Schwarz Inequality
 
-$$
-\boxed{ |\mathbf v\cdot\mathbf w| \leq\|\mathbf v\|\|\mathbf w\| }
-$$
+```math
+\boxed{ |\mathbf{v}\cdot\mathbf{w}| \leq\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert  }
+```
 
 Equivalently,
 
-$$
+```math
 \left|\sum_{i=1}^{n}v_iw_i\right| \leq \sqrt{\sum_{i=1}^{n}v_i^2} \sqrt{\sum_{i=1}^{n}w_i^2}.
-$$
+```
 
 The single bars give the absolute value of the dot product, a scalar. The double bars give each vector’s length. For nonzero vectors, the geometric argument uses
 
-$$
+```math
 |\cos\theta|\leq1.
-$$
+```
 
 We can also prove it algebraically without introducing angles.
 
-**Proof.** For any two unit vectors $\mathbf u,\mathbf v$,
+**Proof.** For any two unit vectors $`\mathbf u,\mathbf v`$,
 
-$$
-\begin{aligned} 0&\leq\|\mathbf u-\mathbf v\|^2\\ &=2-2\mathbf u\cdot\mathbf v. \end{aligned}
-$$
+```math
+\begin{aligned}
+0&\leq\lVert \mathbf{u}-\mathbf{v} \rVert ^2\\
+ &=2-2\mathbf{u}\cdot\mathbf{v}.
+\end{aligned}
+```
 
 Therefore,
 
-$$
-\mathbf u\cdot\mathbf v\leq1.
-$$
+```math
+\mathbf{u}\cdot\mathbf{v}\leq1.
+```
 
 Similarly,
 
-$$
-0\leq\|\mathbf u+\mathbf v\|^2 =2+2\mathbf u\cdot\mathbf v.
-$$
+```math
+0\leq\lVert \mathbf{u}+\mathbf{v} \rVert ^2 =2+2\mathbf{u}\cdot\mathbf{v}.
+```
 
 Hence,
 
-$$
--1\leq\mathbf u\cdot\mathbf v\leq1.
-$$
+```math
+-1\leq\mathbf{u}\cdot\mathbf{v}\leq1.
+```
 
 Normalizing arbitrary nonzero vectors gives the general result. The zero-vector case is immediate.
 
@@ -362,15 +391,20 @@ Equality holds exactly when the two vectors are linearly dependent.
 
 ### 8.2. Triangle Inequality
 
-$$
-\boxed{ \|\mathbf v+\mathbf w\| \leq\|\mathbf v\|+\|\mathbf w\| }
-$$
+```math
+\boxed{ \lVert \mathbf{v}+\mathbf{w} \rVert  \leq\lVert \mathbf{v} \rVert +\lVert \mathbf{w} \rVert  }
+```
 
 **Proof.** Applying Cauchy–Schwarz,
 
-$$
-\begin{aligned} \|\mathbf v+\mathbf w\|^2 &=(\mathbf v+\mathbf w)\cdot(\mathbf v+\mathbf w)\\ &=\|\mathbf v\|^2+2\mathbf v\cdot\mathbf w+\|\mathbf w\|^2\\ &\leq\|\mathbf v\|^2+2\|\mathbf v\|\|\mathbf w\|+\|\mathbf w\|^2\\ &=(\|\mathbf v\|+\|\mathbf w\|)^2. \end{aligned}
-$$
+```math
+\begin{aligned}
+\lVert \mathbf{v}+\mathbf{w} \rVert ^2 &=(\mathbf{v}+\mathbf{w})\cdot(\mathbf{v}+\mathbf{w})\\
+ &=\lVert \mathbf{v} \rVert ^2+2\mathbf{v}\cdot\mathbf{w}+\lVert \mathbf{w} \rVert ^2\\
+ &\leq\lVert \mathbf{v} \rVert ^2+2\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert +\lVert \mathbf{w} \rVert ^2\\
+ &=(\lVert \mathbf{v} \rVert +\lVert \mathbf{w} \rVert )^2.
+\end{aligned}
+```
 
 Taking square roots completes the proof.
 
@@ -378,69 +412,71 @@ Equality holds when the nonzero vectors point in the same direction, or when eit
 
 ### 8.3. Arithmetic Mean–Geometric Mean Inequality
 
-For two nonnegative real numbers $x,y$,
+For two nonnegative real numbers $`x,y`$,
 
-$$
+```math
 \boxed{ \sqrt{xy}\leq\frac{x+y}{2} }
-$$
+```
 
 I remember learning this inequality in high school. I had never thought about its relationship with vectors.
 
 **Proof.** Construct two vectors by swapping their components.
 
-$$
-\mathbf v= \begin{bmatrix} \sqrt x\\\sqrt y \end{bmatrix}, \qquad \mathbf w= \begin{bmatrix} \sqrt y\\\sqrt x \end{bmatrix}.
-$$
+```math
+\mathbf{v}= \begin{bmatrix} \sqrt{x}\\
+\sqrt{y} \end{bmatrix}, \qquad \mathbf{w}= \begin{bmatrix} \sqrt{y}\\
+\sqrt{x} \end{bmatrix}.
+```
 
 Their dot product is
 
-$$
-\mathbf v\cdot\mathbf w=2\sqrt{xy}.
-$$
+```math
+\mathbf{v}\cdot\mathbf{w}=2\sqrt{xy}.
+```
 
 The product of their lengths is
 
-$$
-\|\mathbf v\|\|\mathbf w\|=x+y.
-$$
+```math
+\lVert \mathbf{v} \rVert \lVert \mathbf{w} \rVert =x+y.
+```
 
 Applying Cauchy–Schwarz gives
 
-$$
+```math
 2\sqrt{xy}\leq x+y.
-$$
+```
 
 Dividing both sides by two completes the proof.
 
-Equality holds exactly when $x=y$.
+Equality holds exactly when $`x=y`$.
 
 ## 9. A Geometric Interpretation of the Gap Between Two Means
 
-For the vectors $(2,1)$ and $(1,2)$ from Section 7, we have $x=4$ and $y=1$. The two means are $2.5$ and $2$. Their ratio $2/2.5=0.8$ is exactly the cosine similarity we calculated earlier. Is that a coincidence?
+For the vectors $`(2,1)`$ and $`(1,2)`$ from Section 7, we have $`x=4`$ and $`y=1`$. The two means are $`2.5`$ and $`2`$. Their ratio $`2/2.5=0.8`$ is exactly the cosine similarity we calculated earlier. Is that a coincidence?
 
 Let
 
-$$
+```math
 \mathrm{AM}=\frac{x+y}{2}, \qquad \mathrm{GM}=\sqrt{xy}.
-$$
+```
 
-Using the same two vectors, for $x+y>0$, we obtain
+Using the same two vectors, for $`x+y > 0`$, we obtain
 
-$$
+```math
 \cos\theta =\frac{2\sqrt{xy}}{x+y}.
-$$
+```
 
 Therefore,
 
-$$
+```math
 \boxed{\frac{\mathrm{GM}}{\mathrm{AM}}=\cos\theta}
-$$
+```
 
 The ratio between the geometric mean and the arithmetic mean is exactly the cosine similarity of these two vectors.
 
 Suppose we fix the arithmetic mean at 5.
 
-| $x$ | $y$ | AM  | GM  | Cosine similarity | Angle |
+| $`x`$ | $`y`$ | AM  | GM  | Cosine similarity | Angle |
 | --- | --- | --- | --- | --- | --- |
 | 5   | 5   | 5   | 5.000 | 1.000 | 0°  |
 | 6   | 4   | 5   | 4.899 | 0.980 | 11.54° |
@@ -453,20 +489,24 @@ As the two numbers become increasingly unequal, the angle between their associat
 
 What about the difference between the two means?
 
-$$
-\begin{aligned} \mathrm{AM}-\mathrm{GM} &=\frac{x+y}{2}-\sqrt{xy}\\ &=\frac{(\sqrt x-\sqrt y)^2}{2}\\ &=\frac14\|\mathbf v-\mathbf w\|^2. \end{aligned}
-$$
+```math
+\begin{aligned}
+\mathrm{AM}-\mathrm{GM} &=\frac{x+y}{2}-\sqrt{xy}\\
+ &=\frac{(\sqrt{x}-\sqrt{y})^2}{2}\\
+ &=\frac{1}{4}\lVert \mathbf{v}-\mathbf{w} \rVert ^2.
+\end{aligned}
+```
 
 Thus,
 
-$$
-\boxed{ \mathrm{AM}-\mathrm{GM}=\frac14\|\mathbf v-\mathbf w\|^2 }
-$$
+```math
+\boxed{ \mathrm{AM}-\mathrm{GM}=\frac{1}{4}\lVert \mathbf{v}-\mathbf{w} \rVert ^2 }
+```
 
 The gap between the two means is exactly one quarter of the squared Euclidean distance between the two constructed vectors.
 
 Since squared distances are always nonnegative, the AM–GM inequality follows immediately.
 
-Here is the picture I want to remember. Fix $x+y$ and draw the two arrows from the origin. They have the same fixed length and are mirror images across the line $y=x$. As the numbers approach equality, the arrowheads move closer together. When they meet, the gap between the means vanishes.
+Here is the picture I want to remember. Fix $`x+y`$ and draw the two arrows from the origin. They have the same fixed length and are mirror images across the line $`y=x`$. As the numbers approach equality, the arrowheads move closer together. When they meet, the gap between the means vanishes.
 
 [← Back to the notebook](./README.md)
