@@ -1,11 +1,4 @@
-# [Draft] Day 1 — From Linear Combinations to the AM–GM Inequality
-
-*   By [Siqi Wang](https://www.lesswrong.com/users/siqi-wang)
-*   2026-12-24 18:41:30Z
-*   0 points
-*   Personal Blog
-*   Comments: 0
-*   [Permalink](https://www.lesswrong.com/posts/8vGrAn7Lj3Q62wbAM/day-1-from-linear-combinations-to-the-am-gm-inequality)
+# Day 1 — From Linear Combinations to the AM–GM Inequality
 
 *December 24–25, 2026 · Linear Algebra · Sections 1.1–1.2*
 
