@@ -32,7 +32,7 @@ $$
 \begin{aligned}
 p &= 6(2x+3y)+7(4x+5y) \\
   &= (6\times2+7\times4)x+(6\times3+7\times5)y \\
-  &= 40x+53y, \\
+  &= 40x+53y, \\[4pt]
 q &= 8(2x+3y)+9(4x+5y) \\
   &= 52x+69y.
 \end{aligned}
@@ -40,11 +40,22 @@ $$
 
 Keep just the coefficients. With column vectors, the first transformation sits on the right, closest to the input.
 
+Call the first transformation $B$, the second $A$, and their composition $C$. In matrix form, $AB=C$.
+
 $$
-\underbrace{\begin{bmatrix}6&7\\8&9\end{bmatrix}}_{A}
-\underbrace{\begin{bmatrix}2&3\\4&5\end{bmatrix}}_{B}
+\begin{bmatrix}
+6 & 7 \\
+8 & 9
+\end{bmatrix}
+\begin{bmatrix}
+2 & 3 \\
+4 & 5
+\end{bmatrix}
 =
-\underbrace{\begin{bmatrix}40&53\\52&69\end{bmatrix}}_{C}
+\begin{bmatrix}
+40 & 53 \\
+52 & 69
+\end{bmatrix}
 $$
 
 Look at the first row of the answer. The $6$ and $7$ stay put because we're still calculating $p$. To find the coefficient of $x$, we pick out $2$ and $4$. To find the coefficient of $y$, we pick out $3$ and $5$.
@@ -172,5 +183,3 @@ $$
 The left side is column $j$ of $C$. The right side applies $A$ to column $j$ of $B$. That determines every column of $C$, so there is exactly one possible answer.
 
 Back in the opening example, set $x=1$ and $y=0$. The intermediate values are $(2,4)$ and the outputs are $(40,52)$. There's the entire first column.
-
-[← Day 1](./day-01.md) · [Back to the notebook](./README.md)
